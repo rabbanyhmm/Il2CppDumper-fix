@@ -243,6 +243,8 @@ namespace Il2CppDumper
         [Version(Max = 24)]
         public int customAttributeIndex;
         public int genericContainerIndex;
+        [Version(Min = 31.1)]
+        public int customField31;
         [Version(Max = 24.1)]
         public int methodIndex;
         [Version(Max = 24.1)]

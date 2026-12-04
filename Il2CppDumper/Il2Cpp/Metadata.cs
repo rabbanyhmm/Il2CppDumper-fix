@@ -94,7 +94,30 @@ namespace Il2CppDumper
                 Version = 24.1;
             }
             typeDefs = ReadMetadataClassArray<Il2CppTypeDefinition>(header.typeDefinitionsOffset, header.typeDefinitionsSize);
+            var v31Stride40 = false;
+            if (Version == 31 && header.methodsSize >= 40 && header.methodsSize % 40 == 0)
+            {
+                if (header.methodsSize % 36 != 0)
+                {
+                    v31Stride40 = true;
+                }
+                else
+                {
+                    Position = header.methodsOffset + 24;
+                    var tok36 = ReadUInt32();
+                    var tok40 = ReadUInt32();
+                    v31Stride40 = (tok40 & 0xFF000000u) == 0x06000000u && (tok36 & 0xFF000000u) != 0x06000000u;
+                }
+            }
+            if (v31Stride40)
+            {
+                Version = 31.1;
+            }
             methodDefs = ReadMetadataClassArray<Il2CppMethodDefinition>(header.methodsOffset, header.methodsSize);
+            if (v31Stride40)
+            {
+                Version = 31;
+            }
             parameterDefs = ReadMetadataClassArray<Il2CppParameterDefinition>(header.parametersOffset, header.parametersSize);
             fieldDefs = ReadMetadataClassArray<Il2CppFieldDefinition>(header.fieldsOffset, header.fieldsSize);
             var fieldDefaultValues = ReadMetadataClassArray<Il2CppFieldDefaultValue>(header.fieldDefaultValuesOffset, header.fieldDefaultValuesSize);
